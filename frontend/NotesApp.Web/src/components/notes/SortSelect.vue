@@ -2,7 +2,7 @@
   <select
     :value="modelValue"
     aria-label="Sort notes"
-    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-indigo-500 md:w-56"
+    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 md:w-56"
     @change="updateValue"
   >
     <option value="updatedAt-desc">

@@ -1,9 +1,18 @@
 <template>
   <header
-    class="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6"
+    class="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6"
   >
-    <div>
-      <h2 class="text-2xl font-bold text-gray-900">
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        class="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-gray-100 lg:hidden"
+        aria-label="Toggle menu"
+        @click="$emit('toggleSidebar')"
+      >
+        <Bars3Icon class="h-6 w-6 text-gray-700" />
+      </button>
+
+      <h2 class="text-xl font-bold text-gray-900 sm:text-2xl">
         {{ pageTitle }}
       </h2>
     </div>
@@ -15,7 +24,7 @@
         @click.stop="toggleDropdown"
       >
         <div
-          class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 font-semibold text-white"
+          class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-indigo-600 font-semibold text-white"
         >
           {{ avatar }}
         </div>
@@ -34,7 +43,7 @@
       <!-- Dropdown -->
       <div
         v-if="dropdownOpen"
-        class="absolute right-0 top-14 z-50 w-44 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+        class="absolute right-0 top-12 sm:top-14 z-50 w-44 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
       >
         <button
           type="button"
@@ -52,7 +61,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowRightOnRectangleIcon } from '@heroicons/vue/24/outline'
+import { ArrowRightOnRectangleIcon, Bars3Icon } from '@heroicons/vue/24/outline'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 

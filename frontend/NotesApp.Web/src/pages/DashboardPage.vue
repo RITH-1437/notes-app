@@ -1,9 +1,9 @@
 <template>
   <div>
     <!-- Greeting -->
-    <div class="mb-8">
-      <h1 class="text-4xl font-bold text-gray-900">
-        {{ greeting }} <HandRaisedIcon class="inline-block h-9 w-9 align-middle" />
+    <div class="mb-6 sm:mb-8">
+      <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl lg:text-4xl">
+        {{ greeting }} <HandRaisedIcon class="inline-block h-7 w-7 align-middle sm:h-8 sm:w-8 lg:h-9 lg:w-9" />
       </h1>
     </div>
 
@@ -11,7 +11,7 @@
     <div
       v-if="error"
       role="alert"
-      class="mb-6 flex items-center justify-between gap-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+      class="mb-4 sm:mb-6 flex flex-col items-start justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:flex-row sm:items-center"
     >
       <span>{{ error }}</span>
 
@@ -26,42 +26,42 @@
     </div>
 
     <!-- Statistics -->
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <StatCard
         title="Total Notes"
         :value="notes.length"
       >
-        <DocumentTextIcon class="h-6 w-6 text-indigo-600" />
+        <DocumentTextIcon class="h-5 w-5 text-indigo-600 sm:h-6 sm:w-6" />
       </StatCard>
 
       <StatCard
         title="Total Tags"
         :value="tags.length"
       >
-        <TagIcon class="h-6 w-6 text-indigo-600" />
+        <TagIcon class="h-5 w-5 text-indigo-600 sm:h-6 sm:w-6" />
       </StatCard>
 
       <StatCard
         title="Recent Notes"
         :value="recentNotes"
       >
-        <CalendarDaysIcon class="h-6 w-6 text-indigo-600" />
+        <CalendarDaysIcon class="h-5 w-5 text-indigo-600 sm:h-6 sm:w-6" />
       </StatCard>
     </div>
 
     <!-- Quick Actions -->
-    <section class="mt-10">
-      <h2 class="mb-4 text-2xl font-bold">
+    <section class="mt-8 sm:mt-10">
+      <h2 class="mb-4 text-xl font-bold sm:text-2xl">
         Quick Actions
       </h2>
 
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
         <QuickActionCard
           title="Create Note"
           description="Write a new note"
           to="/notes"
         >
-          <PlusIcon class="h-7 w-7 text-indigo-600" />
+          <PlusIcon class="h-6 w-6 text-indigo-600 sm:h-7 sm:w-7" />
         </QuickActionCard>
 
         <QuickActionCard
@@ -69,21 +69,21 @@
           description="Organize your tags"
           to="/tags"
         >
-          <TagIcon class="h-7 w-7 text-indigo-600" />
+          <TagIcon class="h-6 w-6 text-indigo-600 sm:h-7 sm:w-7" />
         </QuickActionCard>
       </div>
     </section>
 
     <!-- Recent Notes -->
-    <section class="mt-10">
-      <h2 class="mb-4 text-2xl font-bold">
+    <section class="mt-8 sm:mt-10">
+      <h2 class="mb-4 text-xl font-bold sm:text-2xl">
         Recent Notes
       </h2>
 
       <!-- Loading -->
       <div
         v-if="loading"
-        class="rounded-xl border border-gray-200 bg-white p-8 text-center text-gray-500"
+        class="rounded-xl border border-gray-200 bg-white p-6 text-center text-gray-500 sm:p-8"
       >
         Loading notes...
       </div>
@@ -91,13 +91,13 @@
       <!-- Empty -->
       <div
         v-else-if="notes.length === 0"
-        class="rounded-xl border-2 border-dashed border-gray-300 bg-white p-8 text-center"
+        class="rounded-xl border-2 border-dashed border-gray-300 bg-white p-6 text-center sm:p-8"
       >
-        <h3 class="text-lg font-semibold text-gray-900">
+        <h3 class="text-base font-semibold text-gray-900 sm:text-lg">
           No notes yet
         </h3>
 
-        <p class="mt-2 text-gray-500">
+        <p class="mt-2 text-sm text-gray-500">
           Create your first note to get started.
         </p>
       </div>
@@ -105,7 +105,7 @@
       <!-- Notes -->
       <div
         v-else
-        class="grid gap-5"
+        class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3"
       >
         <RecentNoteCard
           v-for="note in notes.slice(0, 5)"

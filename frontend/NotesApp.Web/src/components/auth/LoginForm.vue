@@ -1,16 +1,16 @@
 <template>
   <div>
-    <h2 class="text-2xl font-bold text-gray-800">
+    <h2 class="text-xl font-bold text-gray-800 sm:text-2xl">
       Welcome Back
     </h2>
 
-    <p class="mt-2 text-sm text-gray-500">
+    <p class="mt-2 text-xs text-gray-500 sm:text-sm">
       Sign in to continue to NotesApp.
     </p>
 
-    <form class="mt-8 space-y-5" @submit.prevent="handleLogin">
+    <form class="mt-6 space-y-4 sm:mt-8 sm:space-y-5" @submit.prevent="handleLogin">
       <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="email" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Email
         </label>
 
@@ -20,23 +20,23 @@
           type="email"
           autocomplete="email"
           placeholder="you@example.com"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
       </div>
 
       <div>
-        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="password" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Password
         </label>
 
-        <div class="relative">
+        <div class="relative mt-1">
           <input
             id="password"
             v-model="form.password"
             :type="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
             placeholder="••••••••"
-            class="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
 
           <button
@@ -53,7 +53,7 @@
       <p
         v-if="error"
         role="alert"
-        class="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600"
+        class="rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-600 sm:text-sm"
       >
         {{ error }}
       </p>
@@ -61,13 +61,13 @@
       <button
         type="submit"
         :disabled="auth.loading"
-        class="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+        class="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
       >
         {{ auth.loading ? 'Signing In...' : 'Login' }}
       </button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-500">
+    <p class="mt-6 text-center text-xs text-gray-500 sm:text-sm">
       Don't have an account?
 
       <RouterLink

@@ -1,16 +1,16 @@
 <template>
   <div>
-    <h2 class="text-2xl font-bold text-gray-800">
+    <h2 class="text-xl font-bold text-gray-800 sm:text-2xl">
       Create Account
     </h2>
 
-    <p class="mt-2 text-sm text-gray-500">
+    <p class="mt-2 text-xs text-gray-500 sm:text-sm">
       Join NotesApp today.
     </p>
 
-    <form class="mt-8 space-y-5" @submit.prevent="handleRegister">
+    <form class="mt-6 space-y-4 sm:mt-8 sm:space-y-5" @submit.prevent="handleRegister">
       <div>
-        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="fullName" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Full Name
         </label>
 
@@ -20,12 +20,12 @@
           type="text"
           autocomplete="name"
           placeholder="Full Name"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
       </div>
 
       <div>
-        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="username" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Username
         </label>
 
@@ -35,12 +35,12 @@
           type="text"
           autocomplete="username"
           placeholder="Username"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
       </div>
 
       <div>
-        <label for="registerEmail" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="registerEmail" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Email
         </label>
 
@@ -50,12 +50,12 @@
           type="email"
           autocomplete="email"
           placeholder="Email"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
       </div>
 
       <div class="relative">
-        <label for="registerPassword" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="registerPassword" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Password
         </label>
 
@@ -65,13 +65,13 @@
           :type="showPassword ? 'text' : 'password'"
           autocomplete="new-password"
           placeholder="Password"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
 
         <button
           type="button"
           aria-label="Toggle password visibility"
-          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+          class="absolute right-3 top-[2.1rem] -translate-y-1/2 text-gray-500"
           @click="showPassword = !showPassword"
         >
           {{ showPassword ? '🙈' : '👁️' }}
@@ -79,7 +79,7 @@
       </div>
 
       <div class="relative">
-        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="confirmPassword" class="block text-xs font-medium text-gray-700 sm:text-sm">
           Confirm Password
         </label>
 
@@ -89,13 +89,13 @@
           :type="showConfirmPassword ? 'text' : 'password'"
           autocomplete="new-password"
           placeholder="Confirm Password"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
 
         <button
           type="button"
           aria-label="Toggle confirm password visibility"
-          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+          class="absolute right-3 top-[2.1rem] -translate-y-1/2 text-gray-500"
           @click="showConfirmPassword = !showConfirmPassword"
         >
           {{ showConfirmPassword ? '🙈' : '👁️' }}
@@ -105,7 +105,7 @@
       <p
         v-if="error"
         role="alert"
-        class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+        class="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-600 sm:text-sm"
       >
         {{ error }}
       </p>
@@ -113,13 +113,13 @@
       <button
         type="submit"
         :disabled="auth.loading"
-        class="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+        class="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
       >
         {{ auth.loading ? 'Creating...' : 'Create Account' }}
       </button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-500">
+    <p class="mt-6 text-center text-xs text-gray-500 sm:text-sm">
       Already have an account?
 
       <RouterLink

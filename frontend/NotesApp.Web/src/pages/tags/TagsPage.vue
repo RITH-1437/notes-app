@@ -1,19 +1,19 @@
 <template>
   <div>
     <!-- Header -->
-    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-center md:justify-between">
       <div>
-        <h1 class="text-3xl font-bold text-gray-900">
+        <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">
           Tags
         </h1>
 
-        <p class="mt-2 text-gray-500">
+        <p class="mt-1 sm:mt-2 text-sm text-gray-500 sm:text-base">
           Organize your notes with tags.
         </p>
       </div>
 
       <button
-        class="rounded-xl bg-indigo-600 px-5 py-3 font-medium text-white transition hover:bg-indigo-700"
+        class="w-full rounded-xl bg-indigo-600 px-5 py-3 font-medium text-white transition hover:bg-indigo-700 md:w-auto"
         @click="openCreateModal"
       >
         + New Tag
@@ -23,7 +23,7 @@
     <!-- Error -->
     <div
       v-if="store.error"
-      class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"
+      class="mb-4 sm:mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
     >
       {{ store.error }}
     </div>
@@ -31,7 +31,7 @@
     <!-- Loading -->
     <div
       v-if="store.loading"
-      class="rounded-xl bg-white p-10 text-center shadow-sm"
+      class="rounded-xl bg-white p-8 text-center shadow-sm sm:p-10"
     >
       Loading tags...
     </div>
@@ -39,17 +39,17 @@
     <!-- Empty -->
     <div
       v-else-if="store.tags.length === 0"
-      class="rounded-2xl border-2 border-dashed border-gray-300 bg-white p-12 text-center"
+      class="rounded-2xl border-2 border-dashed border-gray-300 bg-white p-8 text-center sm:p-12"
     >
       <div class="flex justify-center">
-        <TagIcon class="h-16 w-16 text-gray-400" />
+        <TagIcon class="h-12 w-12 text-gray-400 sm:h-16 sm:w-16" />
       </div>
 
-      <h2 class="mt-6 text-2xl font-bold text-gray-900">
+      <h2 class="mt-4 text-xl font-bold text-gray-900 sm:mt-6 sm:text-2xl">
         No tags yet
       </h2>
 
-      <p class="mt-2 text-gray-500">
+      <p class="mt-2 text-sm text-gray-500 sm:text-base">
         Create your first tag to organize your notes.
       </p>
     </div>
@@ -57,7 +57,7 @@
     <!-- Tags -->
     <div
       v-else
-      class="grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
     >
       <TagCard
         v-for="tag in store.tags"

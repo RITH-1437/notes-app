@@ -1,19 +1,19 @@
 <template>
   <div>
     <!-- Header -->
-    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-center md:justify-between">
       <div>
-        <h1 class="text-3xl font-bold text-gray-900">
+        <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">
           Notes
         </h1>
 
-        <p class="mt-2 text-gray-500">
+        <p class="mt-1 sm:mt-2 text-sm text-gray-500 sm:text-base">
           Manage all your personal notes.
         </p>
       </div>
 
       <button
-        class="rounded-xl bg-indigo-600 px-5 py-3 font-medium text-white transition hover:bg-indigo-700"
+        class="w-full rounded-xl bg-indigo-600 px-5 py-3 font-medium text-white transition hover:bg-indigo-700 md:w-auto"
         @click="openCreateModal"
       >
         + New Note
@@ -22,7 +22,7 @@
 
     <!-- Search & Filter -->
     <div
-      class="mb-8 grid gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm lg:grid-cols-3"
+      class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:mb-8 sm:p-5 md:grid-cols-2 lg:grid-cols-3"
     >
       <SearchBar
         v-model="keyword"
@@ -42,7 +42,7 @@
     <!-- Error -->
     <div
       v-if="store.error"
-      class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"
+      class="mb-4 sm:mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
     >
       {{ store.error }}
     </div>
@@ -50,7 +50,7 @@
     <!-- Loading -->
     <div
       v-if="store.loading"
-      class="rounded-xl bg-white p-10 text-center shadow-sm"
+      class="rounded-xl bg-white p-8 text-center shadow-sm sm:p-10"
     >
       Loading notes...
     </div>
@@ -63,7 +63,7 @@
     <!-- Notes -->
     <div
       v-else
-      class="grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
     >
       <NoteCard
         v-for="note in store.notes"

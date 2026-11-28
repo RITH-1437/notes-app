@@ -2,26 +2,26 @@
   <Teleport to="body">
     <div
       v-if="show"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
     >
-      <div class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl">
-        <div class="mb-6 flex items-center justify-between">
-          <h2 class="text-2xl font-bold">
+      <div class="w-full max-w-xl rounded-t-2xl rounded-b-none bg-white shadow-xl sm:rounded-2xl sm:rounded-b-2xl max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 z-10 flex items-center justify-between bg-white px-4 py-4 sm:px-6 sm:py-6">
+          <h2 class="text-lg font-bold sm:text-2xl">
             {{ mode === 'create' ? 'Create Note' : 'Edit Note' }}
           </h2>
 
           <button
             type="button"
             aria-label="Close modal"
-            class="text-gray-400 transition hover:text-gray-700"
+            class="flex-shrink-0 rounded-lg p-1 text-gray-400 transition hover:text-gray-700"
             @click="close"
           >
-            <XMarkIcon class="h-6 w-6" />
+            <XMarkIcon class="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
         </div>
 
         <form
-          class="space-y-5"
+          class="space-y-4 px-4 pb-4 sm:space-y-5 sm:px-6 sm:pb-6"
           @submit.prevent="submit"
         >
           <div>
@@ -33,7 +33,7 @@
               id="noteTitle"
               v-model="form.title"
               type="text"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-indigo-500"
               placeholder="Enter note title"
               autocomplete="off"
               required
@@ -49,7 +49,7 @@
               id="noteContent"
               v-model="form.content"
               rows="6"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-indigo-500"
               placeholder="Write your note..."
               required
             />
@@ -63,7 +63,7 @@
             <select
               id="noteTag"
               v-model="form.tagId"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-indigo-500"
             >
               <option value="">
                 No Tag
@@ -79,10 +79,10 @@
             </select>
           </div>
 
-          <div class="flex justify-end gap-3 pt-2">
+          <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
             <button
               type="button"
-              class="rounded-xl border border-gray-300 px-5 py-2 transition hover:bg-gray-100"
+              class="w-full rounded-xl border border-gray-300 px-5 py-3 text-sm transition hover:bg-gray-100 sm:w-auto"
               @click="close"
             >
               Cancel
@@ -91,7 +91,7 @@
             <button
               type="submit"
               :disabled="saving"
-              class="rounded-xl bg-indigo-600 px-5 py-2 text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              class="w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {{ saving
                 ? 'Saving...'
