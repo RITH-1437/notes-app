@@ -22,7 +22,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const requestUrl = error.config?.url ?? ''
-    const isAuthenticationRequest = /^\/Auth\/(login|register|refresh)$/.test(requestUrl)
+    const isAuthenticationRequest = /^\/Auth\/(login|register|refresh)$/i.test(requestUrl)
     const hasSession = Boolean(localStorage.getItem('accessToken'))
 
     if (error.response?.status === 401 && hasSession && !isAuthenticationRequest) {

@@ -28,7 +28,17 @@ builder.Services.Configure<JwtSettings>(
 // Read JWT settings
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")
-    .Get<JwtSettings>()!;
+    .Get<JwtSettings>()
+    ?? throw new InvalidOperationException("Jwt configuration section is missing.");
+
+if (string.IsNullOrWhiteSpace(jwtSettings.Secret) || Encoding.UTF8.GetByteCount(jwtSettings.Secret) < 32)
+{
+    throw new InvalidOperationException("Jwt:Secret must be configured and at least 32 bytes long.");
+}
+
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? new[] { "http://localhost:5173" };
 
 // ==============================
 // Services
@@ -39,7 +49,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("VuePolicy", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5173")
+            .WithOrigins(allowedOrigins)
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();

@@ -328,9 +328,9 @@ Project documentation is available in the **docs/** directory.
 ## Clone Repository
 
 ```bash
-git clone https://github.com/your-username/NotesApp.git
+git clone https://github.com/RITH-1437/notes-app.git
 
-cd NotesApp
+cd notes-app
 ```
 
 ---
@@ -339,6 +339,7 @@ cd NotesApp
 
 ```bash
 cd backend/NotesApp.Api
+cp .env.example .env   # or set Jwt__Secret / ConnectionStrings__DefaultConnection env vars
 
 dotnet restore
 
@@ -359,6 +360,7 @@ http://localhost:5013/swagger
 
 ```bash
 cd frontend/NotesApp.Web
+cp .env.example .env
 
 npm install
 
