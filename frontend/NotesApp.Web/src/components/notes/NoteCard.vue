@@ -24,7 +24,7 @@
     <div class="mt-4 flex flex-wrap gap-2 sm:mt-6">
       <button
         type="button"
-        class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-600 transition hover:bg-blue-100 sm:text-sm"
+        class="min-h-[44px] sm:min-h-0 rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 transition hover:bg-blue-100 sm:text-sm"
         @click="emit('edit', note)"
       >
         Edit
@@ -32,7 +32,7 @@
 
       <button
         type="button"
-        class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-100 sm:text-sm"
+        class="min-h-[44px] sm:min-h-0 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 transition hover:bg-red-100 sm:text-sm"
         @click="emit('delete', note)"
       >
         Delete

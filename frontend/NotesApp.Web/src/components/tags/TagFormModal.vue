@@ -2,21 +2,24 @@
   <Teleport to="body">
     <div
       v-if="show"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tag-modal-title"
       class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
     >
       <div class="w-full max-w-md rounded-t-2xl rounded-b-none bg-white shadow-xl sm:rounded-2xl sm:rounded-b-2xl">
         <div class="sticky top-0 z-10 flex items-center justify-between bg-white px-4 py-4 sm:px-6 sm:py-6">
-          <h2 class="text-lg font-bold sm:text-2xl">
+          <h2 id="tag-modal-title" class="text-lg font-bold sm:text-2xl">
             {{ mode === 'create' ? 'Create Tag' : 'Edit Tag' }}
           </h2>
 
           <button
             type="button"
             aria-label="Close modal"
-            class="flex-shrink-0 rounded-lg p-1 text-gray-400 transition hover:text-gray-700"
+            class="flex min-h-[44px] min-w-[44px] flex-shrink-0 items-center justify-center rounded-lg p-1 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
             @click="close"
           >
-            <XMarkIcon class="h-5 w-5 sm:h-6 sm:w-6" />
+            <XMarkIcon class="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </button>
         </div>
 
@@ -33,7 +36,7 @@
               id="tagName"
               v-model="form.name"
               type="text"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-indigo-500"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               placeholder="Enter tag name"
               required
             />

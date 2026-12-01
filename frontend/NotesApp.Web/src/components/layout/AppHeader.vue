@@ -5,11 +5,12 @@
     <div class="flex items-center gap-4">
       <button
         type="button"
-        class="flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-gray-100 lg:hidden"
+        class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-gray-100 lg:hidden"
         aria-label="Toggle menu"
+        aria-controls="app-sidebar"
         @click="$emit('toggleSidebar')"
       >
-        <Bars3Icon class="h-6 w-6 text-gray-700" />
+        <Bars3Icon class="h-6 w-6 text-gray-700" aria-hidden="true" />
       </button>
 
       <h2 class="text-xl font-bold text-gray-900 sm:text-2xl">
@@ -20,10 +21,14 @@
     <div class="relative flex items-center gap-3">
       <button
         type="button"
-        class="flex items-center gap-3 rounded-lg p-1 transition-colors hover:bg-gray-100"
+        aria-label="Account menu"
+        aria-haspopup="menu"
+        :aria-expanded="dropdownOpen"
+        class="flex min-h-[44px] items-center gap-3 rounded-lg p-1 transition-colors hover:bg-gray-100"
         @click.stop="toggleDropdown"
       >
         <div
+          aria-hidden="true"
           class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-indigo-600 font-semibold text-white"
         >
           {{ avatar }}
@@ -43,14 +48,16 @@
       <!-- Dropdown -->
       <div
         v-if="dropdownOpen"
+        role="menu"
         class="absolute right-0 top-12 sm:top-14 z-50 w-44 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
       >
         <button
           type="button"
-          class="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 transition-colors hover:bg-red-50"
+          role="menuitem"
+          class="flex min-h-[44px] w-full items-center gap-2 px-4 py-2 text-sm text-red-600 transition-colors hover:bg-red-50"
           @click="handleLogout"
         >
-          <ArrowRightOnRectangleIcon class="h-4 w-4" />
+          <ArrowRightOnRectangleIcon class="h-4 w-4" aria-hidden="true" />
           Sign out
         </button>
       </div>

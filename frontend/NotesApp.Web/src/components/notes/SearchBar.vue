@@ -2,10 +2,10 @@
   <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
     <input
       :value="modelValue"
-      type="text"
+      type="search"
       placeholder="Search notes..."
       aria-label="Search notes"
-      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-indigo-500"
+      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
       @input="updateValue"
     />
 
