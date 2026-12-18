@@ -138,6 +138,8 @@ async function submit() {
     resetForm()
 
     emit('saved')
+  } catch {
+    // Store handles error toast; keep modal open with user's input
   } finally {
     saving.value = false
   }

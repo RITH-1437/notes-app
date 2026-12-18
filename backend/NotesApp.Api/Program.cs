@@ -31,9 +31,16 @@ var jwtSettings = builder.Configuration
     .Get<JwtSettings>()
     ?? throw new InvalidOperationException("Jwt configuration section is missing.");
 
-if (string.IsNullOrWhiteSpace(jwtSettings.Secret) || Encoding.UTF8.GetByteCount(jwtSettings.Secret) < 32)
+const string placeholderJwtSecret = "CHANGE_THIS_VIA_JWT__SECRET_ENV_VAR_MIN_32_CHARS";
+const string devOnlyJwtSecret = "DEV_ONLY_NOTESAPP_JWT_SECRET_MIN_32_CHARACTERS";
+
+if (string.IsNullOrWhiteSpace(jwtSettings.Secret) ||
+    Encoding.UTF8.GetByteCount(jwtSettings.Secret) < 32 ||
+    string.Equals(jwtSettings.Secret, placeholderJwtSecret, StringComparison.Ordinal) ||
+    (!builder.Environment.IsDevelopment() &&
+     string.Equals(jwtSettings.Secret, devOnlyJwtSecret, StringComparison.Ordinal)))
 {
-    throw new InvalidOperationException("Jwt:Secret must be configured and at least 32 bytes long.");
+    throw new InvalidOperationException("Jwt:Secret must be configured with a non-default secret at least 32 bytes long.");
 }
 
 var allowedOrigins = builder.Configuration

@@ -22,7 +22,13 @@ export const useAuthStore = defineStore('auth', {
     username: (state): string => {
       if (!state.accessToken) return ''
       try {
-        const payload = JSON.parse(atob(state.accessToken.split('.')[1]!))
+        const segment = state.accessToken.split('.')[1]
+        if (!segment) return ''
+        const base64 = segment.replace(/-/g, '+').replace(/_/g, '/')
+        const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4)
+        const binary = atob(padded)
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0))
+        const payload = JSON.parse(new TextDecoder().decode(bytes))
         return (
           String(payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] ?? '') ||
           String(payload['unique_name'] ?? '') ||

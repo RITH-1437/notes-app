@@ -42,6 +42,7 @@ export const useNoteStore = defineStore('note', () => {
       await getAll()
     } catch (errorResponse) {
       toast.error(getApiErrorMessage(errorResponse, 'Unable to create note.'))
+      throw errorResponse
     }
   }
 
@@ -57,6 +58,7 @@ export const useNoteStore = defineStore('note', () => {
       await getAll()
     } catch (errorResponse) {
       toast.error(getApiErrorMessage(errorResponse, 'Unable to update note.'))
+      throw errorResponse
     }
   }
 
@@ -69,6 +71,7 @@ export const useNoteStore = defineStore('note', () => {
       await getAll()
     } catch (errorResponse) {
       toast.error(getApiErrorMessage(errorResponse, 'Unable to delete note.'))
+      throw errorResponse
     }
   }
 

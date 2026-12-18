@@ -87,6 +87,8 @@ async function remove() {
     await store.remove(props.note.id)
 
     emit('deleted')
+  } catch {
+    // Store handles error toast; keep modal open
   } finally {
     loading.value = false
   }

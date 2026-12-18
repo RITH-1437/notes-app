@@ -94,6 +94,8 @@ async function remove() {
     await tagStore.remove(props.tag.id)
 
     emit('deleted')
+  } catch {
+    // Store handles error toast; keep modal open
   } finally {
     loading.value = false
   }

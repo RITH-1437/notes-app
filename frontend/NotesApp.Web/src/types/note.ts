@@ -21,7 +21,7 @@ export interface UpdateNoteRequest {
 }
 
 export interface NoteQuery {
-  keyword?: string
+  search?: string
   tagId?: string
   sortBy?: string
   descending?: boolean

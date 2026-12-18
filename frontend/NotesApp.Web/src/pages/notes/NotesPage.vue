@@ -171,7 +171,7 @@ async function searchNotes() {
   const [sortBy, direction] = sortOption.value.split('-')
 
   await store.search({
-    keyword: keyword.value || undefined,
+    search: keyword.value || undefined,
     tagId: selectedTag.value || undefined,
     sortBy,
     descending: direction === 'desc'

@@ -94,7 +94,7 @@ public class AuthService : IAuthService
 
         if (!isPasswordValid)
 {
-    throw new UnauthorizedException("Invalid password.");
+    throw new UnauthorizedException("Invalid email or password.");
 }
 
         var accessToken = _jwtService.GenerateAccessToken(user);

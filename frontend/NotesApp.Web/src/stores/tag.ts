@@ -44,6 +44,7 @@ export const useTagStore = defineStore('tag', () => {
       await getAll()
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Unable to create tag.'))
+      throw err
     } finally {
       loading.value = false
     }
@@ -63,6 +64,7 @@ export const useTagStore = defineStore('tag', () => {
       await getAll()
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Unable to update tag.'))
+      throw err
     } finally {
       loading.value = false
     }
@@ -79,6 +81,7 @@ export const useTagStore = defineStore('tag', () => {
       await getAll()
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Unable to delete tag.'))
+      throw err
     } finally {
       loading.value = false
     }
